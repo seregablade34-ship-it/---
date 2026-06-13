@@ -1,0 +1,35 @@
+<div class="checklist">
+<h3>Проверьте свою декомпозицию</h3>
+
+<label><input type="checkbox"> Цель сформулирована конкретно</label><br>
+<label><input type="checkbox"> Есть измеримый результат</label><br>
+<label><input type="checkbox"> Определён срок достижения</label><br>
+<label><input type="checkbox"> Выделены основные этапы</label><br>
+<label><input type="checkbox"> Каждая задача имеет владельца</label><br>
+<label><input type="checkbox"> Для задач определены сроки</label><br>
+<label><input type="checkbox"> Проверены зависимости</label><br>
+<label><input type="checkbox"> Найдены параллельные задачи</label><br>
+
+<button onclick="checkResult()">Проверить</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function checkResult() {
+const checked =
+document.querySelectorAll('input[type=checkbox]:checked').length;
+
+let result = '';
+
+if (checked >= 8) {
+result = '✅ План готов к реализации';
+} else if (checked >= 5) {
+result = '⚠️ План требует доработки';
+} else {
+result = '❌ Вернитесь к декомпозиции';
+}
+
+document.getElementById('result').innerHTML = result;
+}
+</script>
